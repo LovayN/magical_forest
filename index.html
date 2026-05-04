@@ -1,1 +1,73 @@
-Start
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Magical Forest 🌿</title>
+</head>
+<body style="font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; text-align:center; background:#f4f8f4;">
+
+<div id="content">
+  <h1>🌿 The Forest Awaits 🌿</h1>
+  <p>Only those who know the secret may enter...</p>
+
+  <input id="password" type="password" placeholder="Enter password ❤️">
+  <br><br>
+  <button onclick="checkPass()">Enter</button>
+
+  <p id="error" style="color:crimson;"></p>
+</div>
+
+<script>
+let calm = 0;
+let warm = 0;
+
+function checkPass() {
+  let pass = document.getElementById("password").value;
+
+  if (pass === "eszti") {
+    start();
+  } else {
+    document.getElementById("error").innerText = "Hmm… the forest stays silent.";
+  }
+}
+
+function start() {
+  document.getElementById("content").innerHTML = `
+    <h2>You made it 🌿</h2>
+    <p>The forest has been waiting for you...</p>
+    <button onclick="q1()">Begin</button>
+  `;
+}
+
+function q1() {
+  document.getElementById("content").innerHTML = `
+    <h2>Pick a place:</h2>
+    <button onclick="q2('forest')">Forest 🌲</button><br><br>
+    <button onclick="q2('fire')">Campfire 🔥</button>
+  `;
+}
+
+function q2(choice) {
+  if (choice === 'forest') calm++;
+  else warm++;
+
+  document.getElementById("content").innerHTML = `
+    <h2>Pick a moment:</h2>
+    <button onclick="result('rain')">Rainy afternoon 🌧️</button><br><br>
+    <button onclick="result('sun')">Sunny morning ☀️</button>
+  `;
+}
+
+function result(choice) {
+  if (choice === 'rain') calm++;
+  else warm++;
+
+  if (calm > warm) {
+    document.getElementById("content").innerHTML = "<h2>You are calm and grounding 🌿</h2><p>You bring peace into spaces without trying.</p>";
+  } else {
+    document.getElementById("content").innerHTML = "<h2>You are warm and glowing 🔥</h2><p>You make everything feel alive.</p>";
+  }
+}
+</script>
+
+</body>
+</html>
